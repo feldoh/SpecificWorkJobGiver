@@ -1,4 +1,5 @@
-﻿using HarmonyLib;
+﻿using System.Reflection;
+using HarmonyLib;
 using Verse;
 
 namespace SpecificWorkJobGiver
@@ -9,7 +10,7 @@ namespace SpecificWorkJobGiver
 		{
 			Log.Message("Hello world from SpecificWorkJobGiver");
 			Harmony harmony = new Harmony(content.PackageId);
-			harmony.PatchAll();
+			harmony.PatchAll(Assembly.GetExecutingAssembly());
 		}
 	}
 }
